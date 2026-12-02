@@ -1,0 +1,798 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#09090d">
+    <meta name="author" content="TheDolten">
+    <meta name="description" content="TheDolten — розробник програмного забезпечення, мобільних застосунків та ігрових проєктів.">
+
+    <title>TheDolten — Developer Portfolio</title>
+
+    <style>
+        :root {
+            --background: #09090d;
+            --surface: #111118;
+            --surface-hover: #171721;
+            --border: rgba(255,255,255,.08);
+            --text: #f2f2f7;
+            --muted: #92929f;
+            --accent: #8b5cf6;
+            --accent-secondary: #5865f2;
+            --radius: 18px;
+            --container: 1120px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            background: var(--background);
+            color: var(--text);
+            font-family: Inter, -apple-system, BlinkMacSystemFont,
+                "Segoe UI", sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        button {
+            font: inherit;
+        }
+
+        .container {
+            width: min(var(--container), calc(100% - 48px));
+            margin: 0 auto;
+        }
+
+        .ambient {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .ambient::before,
+        .ambient::after {
+            content: "";
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            filter: blur(150px);
+            opacity: .13;
+        }
+
+        .ambient::before {
+            background: #713cf0;
+            top: -250px;
+            left: -150px;
+        }
+
+        .ambient::after {
+            background: #365cf5;
+            right: -250px;
+            top: 350px;
+        }
+
+        /* Header */
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(9,9,13,.78);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .navbar {
+            height: 76px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            font-size: 14px;
+            transition: color .2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text);
+        }
+
+        .nav-contact {
+            padding: 10px 18px;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text) !important;
+        }
+
+        /* Hero */
+
+        .hero {
+            min-height: 650px;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 780px;
+            padding: 100px 0;
+        }
+
+        .availability {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 13px;
+            border: 1px solid var(--border);
+            background: rgba(255,255,255,.025);
+            border-radius: 30px;
+            color: var(--muted);
+            font-size: 13px;
+            margin-bottom: 30px;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            background: #55d99a;
+            border-radius: 50%;
+            box-shadow: 0 0 12px #55d99a;
+        }
+
+        .hero h1 {
+            font-size: clamp(48px, 8vw, 86px);
+            line-height: 1.04;
+            letter-spacing: -5px;
+            font-weight: 800;
+        }
+
+        .gradient-text {
+            background: linear-gradient(110deg, #a78bfa, #6285ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-description {
+            max-width: 590px;
+            margin-top: 28px;
+            color: var(--muted);
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 38px;
+        }
+
+        .button {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 22px;
+            border-radius: 11px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: .25s;
+        }
+
+        .button-primary {
+            background: linear-gradient(110deg, #8054eb, #5865f2);
+            color: white;
+            box-shadow: 0 8px 30px rgba(105,80,230,.2);
+        }
+
+        .button-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(105,80,230,.35);
+        }
+
+        .button-secondary {
+            border: 1px solid var(--border);
+            background: rgba(255,255,255,.025);
+        }
+
+        .button-secondary:hover {
+            background: var(--surface-hover);
+            transform: translateY(-3px);
+        }
+
+        /* Sections */
+
+        section {
+            padding: 100px 0;
+        }
+
+        .section-heading {
+            margin-bottom: 42px;
+        }
+
+        .section-label {
+            color: var(--accent);
+            text-transform: uppercase;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .section-title {
+            margin-top: 12px;
+            font-size: clamp(30px, 5vw, 42px);
+            letter-spacing: -1.8px;
+        }
+
+        .section-description {
+            margin-top: 12px;
+            color: var(--muted);
+            max-width: 550px;
+            font-size: 15px;
+        }
+
+        /* About */
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1.1fr .9fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .about-text {
+            color: var(--muted);
+            font-size: 16px;
+            line-height: 1.9;
+        }
+
+        .about-text p + p {
+            margin-top: 18px;
+        }
+
+        .stack-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        .stack-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            font-size: 14px;
+            color: #d6d6e0;
+            transition: .2s;
+        }
+
+        .stack-item:hover {
+            border-color: rgba(139,92,246,.5);
+            transform: translateY(-2px);
+        }
+
+        .stack-icon {
+            color: var(--accent);
+            font-weight: 800;
+            font-size: 15px;
+            width: 22px;
+            text-align: center;
+        }
+
+        /* Projects */
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .project-card {
+            position: relative;
+            padding: 27px;
+            background: linear-gradient(
+                145deg,
+                rgba(255,255,255,.045),
+                rgba(255,255,255,.012)
+            );
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            transition: .3s;
+            overflow: hidden;
+        }
+
+        .project-card:hover {
+            border-color: rgba(139,92,246,.4);
+            transform: translateY(-5px);
+            background: var(--surface-hover);
+        }
+
+        .project-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+
+        .project-icon {
+            width: 46px;
+            height: 46px;
+            display: grid;
+            place-items: center;
+            background: rgba(139,92,246,.12);
+            border: 1px solid rgba(139,92,246,.2);
+            border-radius: 13px;
+            color: #b49aff;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .project-type {
+            font-size: 11px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .project-card h3 {
+            font-size: 22px;
+            letter-spacing: -.5px;
+        }
+
+        .project-card p {
+            margin-top: 12px;
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.8;
+            min-height: 75px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 24px;
+        }
+
+        .tag {
+            padding: 6px 10px;
+            border-radius: 7px;
+            background: rgba(255,255,255,.045);
+            border: 1px solid var(--border);
+            color: #aaaab8;
+            font-size: 11px;
+        }
+
+        .project-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 25px;
+            color: #ad91ff;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .project-link:hover {
+            color: white;
+        }
+
+        .project-link.disabled {
+            color: var(--muted);
+            cursor: default;
+        }
+
+        /* Contact */
+
+        .contact-box {
+            position: relative;
+            padding: 65px 30px;
+            text-align: center;
+            background:
+                radial-gradient(
+                    circle at 50% 0%,
+                    rgba(124,87,240,.17),
+                    transparent 65%
+                ),
+                var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            overflow: hidden;
+        }
+
+        .contact-box h2 {
+            font-size: clamp(30px, 5vw, 44px);
+            letter-spacing: -2px;
+        }
+
+        .contact-box p {
+            max-width: 480px;
+            margin: 18px auto 30px;
+            color: var(--muted);
+            font-size: 15px;
+        }
+
+        /* Footer */
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 30px 0;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .copyright {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .footer-links a {
+            color: var(--muted);
+            font-size: 12px;
+            transition: color .2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--text);
+        }
+
+        /* Responsive */
+
+        @media (max-width: 760px) {
+            .container {
+                width: min(100% - 36px, var(--container));
+            }
+
+            .navbar {
+                height: 66px;
+            }
+
+            .nav-links {
+                gap: 16px;
+            }
+
+            .nav-links a {
+                font-size: 12px;
+            }
+
+            .nav-links a:not(.nav-contact) {
+                display: none;
+            }
+
+            .hero {
+                min-height: 570px;
+            }
+
+            .hero-content {
+                padding: 80px 0;
+            }
+
+            .hero h1 {
+                letter-spacing: -3px;
+            }
+
+            .hero-description {
+                font-size: 15px;
+            }
+
+            section {
+                padding: 75px 0;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .project-card p {
+                min-height: auto;
+            }
+
+            .contact-box {
+                padding: 50px 22px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .stack-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-actions {
+                flex-direction: column;
+            }
+
+            .hero-actions .button {
+                width: 100%;
+            }
+
+            .footer-content {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                transition-duration: .01ms !important;
+                animation-duration: .01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="ambient"></div>
+
+    <header>
+        <div class="container navbar">
+            <a href="#" class="logo">The<span>Dolten</span></a>
+
+            <nav class="nav-links" aria-label="Головна навігація">
+                <a href="#about">Про мене</a>
+                <a href="#projects">Проєкти</a>
+                <a href="#contact" class="nav-contact">Зв'язатися</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="availability">
+                        <span class="status-dot"></span>
+                        Розробник програмного забезпечення
+                    </div>
+
+                    <h1>
+                        Привіт, я<br>
+                        <span class="gradient-text">TheDolten.</span>
+                    </h1>
+
+                    <p class="hero-description">
+                        Створюю програмне забезпечення, мобільні застосунки
+                        та інтерактивні проєкти. Люблю розробляти складні
+                        речі, перетворюючи ідеї на реальні продукти.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#projects" class="button button-primary">
+                            Переглянути проєкти <span>↗</span>
+                        </a>
+
+                        <a href="mailto:tomato.nimbus@gmail.com"
+                           class="button button-secondary">
+                            Зв'язатися зі мною
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section id="about">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="section-label">01 / Про мене</span>
+                    <h2 class="section-title">Розробка — це більше, ніж код.</h2>
+                </div>
+
+                <div class="about-grid">
+                    <div class="about-text">
+                        <p>
+                            Я розробник, який працює з різними напрямами
+                            програмування: від вебтехнологій та серверної
+                            логіки до ігрової розробки й мобільних застосунків.
+                        </p>
+
+                        <p>
+                            У своїй роботі приділяю увагу архітектурі,
+                            продуктивності, якості коду та зручності
+                            використання готового продукту.
+                        </p>
+
+                        <p>
+                            Постійно експериментую з новими технологіями
+                            та розширюю власний набір інструментів.
+                        </p>
+                    </div>
+
+                    <div class="stack-grid">
+                        <div class="stack-item">
+                            <span class="stack-icon">JS</span> JavaScript
+                        </div>
+                        <div class="stack-item">
+                            <span class="stack-icon">R</span> React
+                        </div>
+                        <div class="stack-item">
+                            <span class="stack-icon">N</span> Node.js
+                        </div>
+                        <div class="stack-item">
+                            <span class="stack-icon">C#</span> C#
+                        </div>
+                        <div class="stack-item">
+                            <span class="stack-icon">C++</span> C++
+                        </div>
+                        <div class="stack-item">
+                            <span class="stack-icon">Py</span> Python
+                        </div>
+                        <div class="stack-item">
+                            <span class="stack-icon">U</span> Unity
+                        </div>
+                        <div class="stack-item">
+                            <span class="stack-icon">MC</span> NeoForge
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects -->
+        <section id="projects">
+            <div class="container">
+                <div class="section-heading">
+                    <span class="section-label">02 / Портфоліо</span>
+                    <h2 class="section-title">Мої проєкти.</h2>
+                    <p class="section-description">
+                        Деякі з моїх розробок та експериментів.
+                        Список буде доповнюватися.
+                    </p>
+                </div>
+
+                <div class="projects-grid">
+
+                    <article class="project-card">
+                        <div class="project-top">
+                            <div class="project-icon">LD</div>
+                            <span class="project-type">Mobile application</span>
+                        </div>
+
+                        <h3>Light Dnipro</h3>
+
+                        <p>
+                            Мобільний застосунок для перегляду графіків
+                            планових відключень електроенергії у місті Дніпро.
+                        </p>
+
+                        <div class="tags">
+                            <span class="tag">Android</span>
+                            <span class="tag">Mobile</span>
+                            <span class="tag">Dnipro</span>
+                        </div>
+
+                        <span class="project-link disabled">
+                            Посилання буде додано
+                        </span>
+                    </article>
+
+                    <article class="project-card">
+                        <div class="project-top">
+                            <div class="project-icon">DEV</div>
+                            <span class="project-type">Development</span>
+                        </div>
+
+                        <h3>Інші розробки</h3>
+
+                        <p>
+                            Експериментальні застосунки, інструменти,
+                            програмні системи та проєкти, над якими
+                            ведеться розробка.
+                        </p>
+
+                        <div class="tags">
+                            <span class="tag">C#</span>
+                            <span class="tag">JavaScript</span>
+                            <span class="tag">Python</span>
+                        </div>
+
+                        <span class="project-link disabled">
+                            Незабаром
+                        </span>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact">
+            <div class="container">
+                <div class="contact-box">
+                    <span class="section-label">03 / Контакти</span>
+
+                    <h2>Є цікава ідея?</h2>
+
+                    <p>
+                        Відкритий до обговорення проєктів,
+                        співпраці та нових можливостей.
+                    </p>
+
+                    <a href="mailto:tomato.nimbus@gmail.com"
+                       class="button button-primary">
+                        Написати мені ↗
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <span class="copyright">
+                © <span id="year"></span> TheDolten. Усі права захищені.
+            </span>
+
+            <div class="footer-links">
+                <a href="privacy.html">Політика конфіденційності</a>
+                <a href="app-ads.txt">app-ads.txt</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+    </script>
+</body>
+</html>
