@@ -1,48 +1,52 @@
 
 <!DOCTYPE html>
-<html lang="uk">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <meta name="theme-color" content="#09090d">
-    <meta name="author" content="TheDolten">
-    <meta name="description" content="TheDolten — розробник програмного забезпечення, мобільних застосунків та ігрових проєктів.">
-
+    <meta name="theme-color" content="#09090f">
+    <meta name="description" content="TheDolten — портфолио разработчика. Программирование, приложения и проекты.">
     <title>TheDolten — Developer Portfolio</title>
 
     <style>
         :root {
-            --background: #09090d;
-            --surface: #111118;
-            --surface-hover: #171721;
+            --bg: #09090f;
+            --surface: #11111b;
+            --surface-hover: #171725;
             --border: rgba(255,255,255,.08);
-            --text: #f2f2f7;
-            --muted: #92929f;
-            --accent: #8b5cf6;
-            --accent-secondary: #5865f2;
+            --text: #f1f0f7;
+            --muted: #9291a3;
+            --accent: #9b7aff;
+            --accent2: #6c8cff;
             --radius: 18px;
-            --container: 1120px;
         }
 
         * {
+            box-sizing: border-box;
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
         }
 
         html {
             scroll-behavior: smooth;
-            scroll-padding-top: 90px;
         }
 
         body {
-            background: var(--background);
+            min-height: 100vh;
+            background:
+                radial-gradient(ellipse at 50% -20%, rgba(116,82,220,.13), transparent 55%),
+                var(--bg);
             color: var(--text);
-            font-family: Inter, -apple-system, BlinkMacSystemFont,
-                "Segoe UI", sans-serif;
+            font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
             line-height: 1.6;
-            overflow-x: hidden;
+        }
+
+        button, input, textarea, select {
+            font: inherit;
+        }
+
+        button, a {
+            -webkit-tap-highlight-color: transparent;
         }
 
         a {
@@ -50,437 +54,426 @@
             text-decoration: none;
         }
 
-        button {
-            font: inherit;
-        }
-
         .container {
-            width: min(var(--container), calc(100% - 48px));
+            width: min(1100px, calc(100% - 40px));
             margin: 0 auto;
         }
 
-        .ambient {
-            position: fixed;
-            inset: 0;
-            z-index: -1;
-            pointer-events: none;
-            overflow: hidden;
-        }
-
-        .ambient::before,
-        .ambient::after {
-            content: "";
-            position: absolute;
-            width: 500px;
-            height: 500px;
-            border-radius: 50%;
-            filter: blur(150px);
-            opacity: .13;
-        }
-
-        .ambient::before {
-            background: #713cf0;
-            top: -250px;
-            left: -150px;
-        }
-
-        .ambient::after {
-            background: #365cf5;
-            right: -250px;
-            top: 350px;
-        }
-
-        /* Header */
+        /* HEADER */
 
         header {
             position: sticky;
             top: 0;
-            z-index: 100;
-            background: rgba(9,9,13,.78);
-            backdrop-filter: blur(20px);
+            z-index: 20;
+            background: rgba(9,9,15,.78);
+            backdrop-filter: blur(18px);
             border-bottom: 1px solid var(--border);
         }
 
-        .navbar {
-            height: 76px;
+        .header-inner {
+            min-height: 72px;
             display: flex;
             align-items: center;
             justify-content: space-between;
+            gap: 20px;
         }
 
         .logo {
-            font-size: 21px;
+            font-size: 20px;
             font-weight: 800;
-            letter-spacing: -1px;
+            letter-spacing: -.8px;
         }
 
         .logo span {
             color: var(--accent);
         }
 
-        .nav-links {
+        nav {
             display: flex;
             align-items: center;
-            gap: 32px;
+            gap: 28px;
         }
 
-        .nav-links a {
+        nav a {
             color: var(--muted);
-            font-size: 14px;
+            font-size: 13px;
             transition: color .2s;
         }
 
-        .nav-links a:hover {
+        nav a:hover {
             color: var(--text);
         }
 
-        .nav-contact {
-            padding: 10px 18px;
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            color: var(--text) !important;
-        }
-
-        /* Hero */
-
-        .hero {
-            min-height: 650px;
+        .header-actions {
             display: flex;
             align-items: center;
-            position: relative;
+            gap: 14px;
+        }
+
+        .languages {
+            display: flex;
+            gap: 4px;
+            padding: 4px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+        }
+
+        .lang-btn {
+            padding: 5px 8px;
+            border: 0;
+            border-radius: 6px;
+            background: transparent;
+            color: var(--muted);
+            font-size: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .lang-btn.active {
+            background: rgba(155,122,255,.18);
+            color: #c5b4ff;
+        }
+
+        /* BUTTONS */
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 18px;
+            border: 1px solid transparent;
+            border-radius: 10px;
+            background: linear-gradient(120deg, var(--accent), var(--accent2));
+            color: white;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform .2s, opacity .2s;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+            opacity: .9;
+        }
+
+        .button.secondary {
+            background: var(--surface);
+            border-color: var(--border);
+            color: var(--text);
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 490px;
+            display: flex;
+            align-items: center;
+            padding: 95px 0 85px;
         }
 
         .hero-content {
-            max-width: 780px;
-            padding: 100px 0;
+            max-width: 720px;
         }
 
-        .availability {
+        .eyebrow {
             display: inline-flex;
             align-items: center;
-            gap: 10px;
-            padding: 8px 13px;
-            border: 1px solid var(--border);
-            background: rgba(255,255,255,.025);
-            border-radius: 30px;
-            color: var(--muted);
-            font-size: 13px;
-            margin-bottom: 30px;
+            gap: 9px;
+            margin-bottom: 22px;
+            color: #b6a3ff;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
         }
 
-        .status-dot {
-            width: 7px;
-            height: 7px;
-            background: #55d99a;
-            border-radius: 50%;
-            box-shadow: 0 0 12px #55d99a;
+        .eyebrow::before {
+            content: "";
+            width: 24px;
+            height: 1px;
+            background: var(--accent);
         }
 
         .hero h1 {
-            font-size: clamp(48px, 8vw, 86px);
-            line-height: 1.04;
-            letter-spacing: -5px;
+            max-width: 700px;
+            font-size: clamp(38px, 7vw, 68px);
+            line-height: 1.08;
+            letter-spacing: -3px;
             font-weight: 800;
         }
 
-        .gradient-text {
-            background: linear-gradient(110deg, #a78bfa, #6285ff);
+        .hero h1 span {
+            background: linear-gradient(110deg, #b89cff, #7e9bff);
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
         }
 
         .hero-description {
-            max-width: 590px;
-            margin-top: 28px;
+            max-width: 540px;
+            margin-top: 24px;
             color: var(--muted);
-            font-size: 17px;
+            font-size: 15px;
             line-height: 1.8;
         }
 
-        .hero-actions {
+        .hero-buttons {
             display: flex;
             flex-wrap: wrap;
-            gap: 14px;
-            margin-top: 38px;
+            gap: 12px;
+            margin-top: 30px;
         }
 
-        .button {
-            display: inline-flex;
-            justify-content: center;
-            align-items: center;
-            gap: 10px;
-            padding: 14px 22px;
-            border-radius: 11px;
-            font-size: 14px;
-            font-weight: 600;
-            transition: .25s;
-        }
-
-        .button-primary {
-            background: linear-gradient(110deg, #8054eb, #5865f2);
-            color: white;
-            box-shadow: 0 8px 30px rgba(105,80,230,.2);
-        }
-
-        .button-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 12px 35px rgba(105,80,230,.35);
-        }
-
-        .button-secondary {
-            border: 1px solid var(--border);
-            background: rgba(255,255,255,.025);
-        }
-
-        .button-secondary:hover {
-            background: var(--surface-hover);
-            transform: translateY(-3px);
-        }
-
-        /* Sections */
+        /* SECTIONS */
 
         section {
-            padding: 100px 0;
+            padding: 65px 0;
         }
 
         .section-heading {
-            margin-bottom: 42px;
+            margin-bottom: 28px;
         }
 
         .section-label {
             color: var(--accent);
-            text-transform: uppercase;
-            font-size: 11px;
-            font-weight: 700;
+            font-size: 10px;
+            font-weight: 800;
             letter-spacing: 2px;
+            text-transform: uppercase;
         }
 
-        .section-title {
-            margin-top: 12px;
-            font-size: clamp(30px, 5vw, 42px);
-            letter-spacing: -1.8px;
+        .section-heading h2 {
+            margin-top: 7px;
+            font-size: clamp(26px, 4vw, 36px);
+            letter-spacing: -1.3px;
         }
 
-        .section-description {
-            margin-top: 12px;
+        .section-heading p {
+            max-width: 540px;
+            margin-top: 10px;
             color: var(--muted);
-            max-width: 550px;
-            font-size: 15px;
+            font-size: 13px;
         }
 
-        /* About */
+        /* ABOUT */
 
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1.1fr .9fr;
-            gap: 50px;
-            align-items: start;
+        .about-card {
+            padding: 28px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
         }
 
-        .about-text {
-            color: var(--muted);
-            font-size: 16px;
+        .about-card p {
+            max-width: 800px;
+            color: #b0afbf;
+            font-size: 14px;
             line-height: 1.9;
         }
 
-        .about-text p + p {
-            margin-top: 18px;
-        }
+        /* SKILLS */
 
-        .stack-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 12px;
-        }
-
-        .stack-item {
+        .skills {
             display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 16px;
-            background: var(--surface);
+            flex-wrap: wrap;
+            gap: 9px;
+            margin-top: 22px;
+        }
+
+        .skill {
+            padding: 8px 13px;
             border: 1px solid var(--border);
-            border-radius: 12px;
-            font-size: 14px;
-            color: #d6d6e0;
-            transition: .2s;
+            border-radius: 8px;
+            background: rgba(255,255,255,.025);
+            color: #c5c3d1;
+            font-size: 11px;
+            font-weight: 600;
         }
 
-        .stack-item:hover {
-            border-color: rgba(139,92,246,.5);
-            transform: translateY(-2px);
+        /* PROJECTS */
+
+        .projects-track {
+            display: flex;
+            align-items: stretch;
+            gap: 16px;
+            width: 100%;
+            padding: 4px 2px 18px;
+            overflow-x: auto;
+            overflow-y: hidden;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: thin;
+            scrollbar-color: rgba(155,122,255,.4) transparent;
         }
 
-        .stack-icon {
-            color: var(--accent);
-            font-weight: 800;
-            font-size: 15px;
-            width: 22px;
-            text-align: center;
+        .projects-track::-webkit-scrollbar {
+            height: 6px;
         }
 
-        /* Projects */
+        .projects-track::-webkit-scrollbar-track {
+            background: transparent;
+        }
 
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 20px;
+        .projects-track::-webkit-scrollbar-thumb {
+            background: rgba(155,122,255,.4);
+            border-radius: 10px;
         }
 
         .project-card {
-            position: relative;
-            padding: 27px;
-            background: linear-gradient(
-                145deg,
-                rgba(255,255,255,.045),
-                rgba(255,255,255,.012)
-            );
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            transition: .3s;
+            display: flex;
+            flex: 0 0 225px;
+            flex-direction: column;
+            min-width: 0;
+            min-height: 330px;
             overflow: hidden;
+            scroll-snap-align: start;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            transition: transform .25s, border-color .25s, background .25s;
         }
 
         .project-card:hover {
-            border-color: rgba(139,92,246,.4);
             transform: translateY(-5px);
+            border-color: rgba(155,122,255,.45);
             background: var(--surface-hover);
         }
 
-        .project-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 35px;
+        .project-cover {
+            flex: 0 0 155px;
+            width: 100%;
+            height: 155px;
+            overflow: hidden;
+            background: #171323;
         }
 
-        .project-icon {
-            width: 46px;
-            height: 46px;
-            display: grid;
-            place-items: center;
-            background: rgba(139,92,246,.12);
-            border: 1px solid rgba(139,92,246,.2);
-            border-radius: 13px;
-            color: #b49aff;
-            font-size: 20px;
-            font-weight: 700;
+        .project-cover svg {
+            display: block;
+            width: 100%;
+            height: 100%;
+        }
+
+        .project-content {
+            display: flex;
+            flex: 1;
+            flex-direction: column;
+            padding: 15px;
+        }
+
+        .project-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 7px;
+            margin-bottom: 9px;
         }
 
         .project-type {
-            font-size: 11px;
-            color: var(--muted);
-            text-transform: uppercase;
+            color: #b69cff;
+            font-size: 9px;
+            font-weight: 800;
             letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .project-status {
+            color: var(--muted);
+            font-size: 9px;
+            white-space: nowrap;
         }
 
         .project-card h3 {
-            font-size: 22px;
-            letter-spacing: -.5px;
+            font-size: 17px;
+            line-height: 1.3;
+            letter-spacing: -.4px;
         }
 
         .project-card p {
-            margin-top: 12px;
+            margin-top: 8px;
             color: var(--muted);
-            font-size: 14px;
-            line-height: 1.8;
-            min-height: 75px;
+            font-size: 11px;
+            line-height: 1.65;
         }
 
         .tags {
             display: flex;
             flex-wrap: wrap;
-            gap: 8px;
-            margin-top: 24px;
+            gap: 5px;
+            margin-top: auto;
+            padding-top: 14px;
         }
 
         .tag {
-            padding: 6px 10px;
-            border-radius: 7px;
-            background: rgba(255,255,255,.045);
+            padding: 4px 7px;
             border: 1px solid var(--border);
-            color: #aaaab8;
-            font-size: 11px;
+            border-radius: 6px;
+            background: rgba(255,255,255,.035);
+            color: #aaa9b8;
+            font-size: 9px;
         }
 
-        .project-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            margin-top: 25px;
-            color: #ad91ff;
-            font-size: 13px;
-            font-weight: 600;
-        }
-
-        .project-link:hover {
-            color: white;
-        }
-
-        .project-link.disabled {
+        .projects-hint {
+            margin-top: 8px;
             color: var(--muted);
-            cursor: default;
+            font-size: 10px;
         }
 
-        /* Contact */
+        /* CONTACT */
 
-        .contact-box {
-            position: relative;
-            padding: 65px 30px;
-            text-align: center;
+        .contact-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+            padding: 30px;
             background:
-                radial-gradient(
-                    circle at 50% 0%,
-                    rgba(124,87,240,.17),
-                    transparent 65%
-                ),
+                radial-gradient(ellipse at 100% 0%, rgba(125,94,220,.16), transparent 55%),
                 var(--surface);
             border: 1px solid var(--border);
-            border-radius: 24px;
-            overflow: hidden;
+            border-radius: var(--radius);
         }
 
-        .contact-box h2 {
-            font-size: clamp(30px, 5vw, 44px);
-            letter-spacing: -2px;
+        .contact-card h2 {
+            font-size: 25px;
+            letter-spacing: -.8px;
         }
 
-        .contact-box p {
-            max-width: 480px;
-            margin: 18px auto 30px;
+        .contact-card p {
+            margin-top: 8px;
             color: var(--muted);
-            font-size: 15px;
+            font-size: 13px;
         }
 
-        /* Footer */
+        /* FOOTER */
 
         footer {
+            margin-top: 55px;
             border-top: 1px solid var(--border);
-            padding: 30px 0;
         }
 
-        .footer-content {
+        .footer-inner {
             display: flex;
-            justify-content: space-between;
             align-items: center;
+            justify-content: space-between;
             gap: 20px;
-            flex-wrap: wrap;
+            min-height: 85px;
         }
 
-        .copyright {
+        .footer-copy {
             color: var(--muted);
-            font-size: 12px;
+            font-size: 11px;
         }
 
         .footer-links {
             display: flex;
-            gap: 24px;
+            gap: 18px;
         }
 
         .footer-links a {
             color: var(--muted);
-            font-size: 12px;
+            font-size: 11px;
             transition: color .2s;
         }
 
@@ -488,311 +481,772 @@
             color: var(--text);
         }
 
-        /* Responsive */
+        /* MODAL */
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(0,0,0,.72);
+            backdrop-filter: blur(9px);
+        }
+
+        .modal.open {
+            display: flex;
+        }
+
+        .modal-content {
+            position: relative;
+            width: min(100%, 470px);
+            max-height: 90vh;
+            overflow-y: auto;
+            padding: 28px;
+            background: #12121d;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            box-shadow: 0 25px 100px rgba(0,0,0,.45);
+            animation: modal-in .2s ease;
+        }
+
+        @keyframes modal-in {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 17px;
+            right: 17px;
+            width: 32px;
+            height: 32px;
+            display: grid;
+            place-items: center;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: transparent;
+            color: var(--muted);
+            font-size: 19px;
+            cursor: pointer;
+        }
+
+        .modal-content h2 {
+            padding-right: 35px;
+            font-size: 24px;
+            letter-spacing: -.7px;
+        }
+
+        .modal-description {
+            margin-top: 7px;
+            margin-bottom: 23px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 7px;
+            color: #c9c7d5;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 13px;
+            outline: none;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            background: #0c0c14;
+            color: var(--text);
+            font-size: 12px;
+            transition: border-color .2s;
+        }
+
+        .form-control:focus {
+            border-color: var(--accent);
+        }
+
+        .form-control::placeholder {
+            color: #666577;
+        }
+
+        textarea.form-control {
+            min-height: 110px;
+            resize: vertical;
+        }
+
+        select.form-control {
+            cursor: pointer;
+        }
+
+        .modal-submit {
+            width: 100%;
+            margin-top: 5px;
+        }
+
+        .form-note {
+            margin-top: 12px;
+            color: #777687;
+            font-size: 10px;
+            text-align: center;
+        }
+
+        /* RESPONSIVE */
 
         @media (max-width: 760px) {
-            .container {
-                width: min(100% - 36px, var(--container));
-            }
-
-            .navbar {
-                height: 66px;
-            }
-
-            .nav-links {
-                gap: 16px;
-            }
-
-            .nav-links a {
-                font-size: 12px;
-            }
-
-            .nav-links a:not(.nav-contact) {
+            nav {
                 display: none;
             }
 
             .hero {
-                min-height: 570px;
-            }
-
-            .hero-content {
-                padding: 80px 0;
-            }
-
-            .hero h1 {
-                letter-spacing: -3px;
-            }
-
-            .hero-description {
-                font-size: 15px;
-            }
-
-            section {
+                min-height: 420px;
                 padding: 75px 0;
             }
 
-            .about-grid {
-                grid-template-columns: 1fr;
-                gap: 30px;
+            .hero h1 {
+                letter-spacing: -2px;
             }
 
-            .projects-grid {
-                grid-template-columns: 1fr;
+            section {
+                padding: 48px 0;
             }
 
-            .project-card p {
-                min-height: auto;
-            }
-
-            .contact-box {
-                padding: 50px 22px;
-            }
-        }
-
-        @media (max-width: 420px) {
-            .stack-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .hero-actions {
-                flex-direction: column;
-            }
-
-            .hero-actions .button {
-                width: 100%;
-            }
-
-            .footer-content {
-                flex-direction: column;
+            .contact-card {
                 align-items: flex-start;
+                flex-direction: column;
             }
         }
 
-        @media (prefers-reduced-motion: reduce) {
-            *,
-            *::before,
-            *::after {
-                scroll-behavior: auto !important;
-                transition-duration: .01ms !important;
-                animation-duration: .01ms !important;
+        @media (max-width: 480px) {
+            .container {
+                width: calc(100% - 30px);
+            }
+
+            .header-inner {
+                min-height: 65px;
+            }
+
+            .logo {
+                font-size: 17px;
+            }
+
+            .header-actions {
+                gap: 7px;
+            }
+
+            .header-contact {
+                display: none;
+            }
+
+            .hero {
+                min-height: 390px;
+                padding: 65px 0;
+            }
+
+            .hero h1 {
+                font-size: 42px;
+            }
+
+            .hero-description {
+                font-size: 13px;
+            }
+
+            .project-card {
+                flex-basis: 205px;
+                min-height: 310px;
+            }
+
+            .project-cover {
+                flex-basis: 140px;
+                height: 140px;
+            }
+
+            .about-card,
+            .contact-card {
+                padding: 21px;
+            }
+
+            .footer-inner {
+                align-items: flex-start;
+                flex-direction: column;
+                justify-content: center;
+                padding: 22px 0;
+            }
+
+            .modal-content {
+                padding: 23px 19px;
             }
         }
     </style>
 </head>
 
 <body>
-    <div class="ambient"></div>
 
-    <header>
-        <div class="container navbar">
-            <a href="#" class="logo">The<span>Dolten</span></a>
+<header>
+    <div class="container header-inner">
+        <a href="#" class="logo">The<span>Dolten</span></a>
 
-            <nav class="nav-links" aria-label="Головна навігація">
-                <a href="#about">Про мене</a>
-                <a href="#projects">Проєкти</a>
-                <a href="#contact" class="nav-contact">Зв'язатися</a>
-            </nav>
+        <nav>
+            <a href="#about" data-i18n="navAbout">Обо мне</a>
+            <a href="#projects" data-i18n="navProjects">Проекты</a>
+            <a href="#contact" data-i18n="navContact">Контакты</a>
+        </nav>
+
+        <div class="header-actions">
+            <div class="languages">
+                <button class="lang-btn active" data-lang="ru">RU</button>
+                <button class="lang-btn" data-lang="en">EN</button>
+                <button class="lang-btn" data-lang="ua">UA</button>
+            </div>
+
+            <button class="button header-contact" onclick="openContact()" data-i18n="contactButton">
+                Связаться
+            </button>
         </div>
-    </header>
+    </div>
+</header>
 
-    <main>
-        <!-- Hero -->
+<main>
+    <div class="container">
         <section class="hero">
-            <div class="container">
-                <div class="hero-content">
-                    <div class="availability">
-                        <span class="status-dot"></span>
-                        Розробник програмного забезпечення
-                    </div>
+            <div class="hero-content">
+                <div class="eyebrow" data-i18n="heroLabel">Разработчик программного обеспечения</div>
 
-                    <h1>
-                        Привіт, я<br>
-                        <span class="gradient-text">TheDolten.</span>
-                    </h1>
+                <h1>
+                    <span data-i18n="heroTitle1">Создаю</span><br>
+                    <span data-i18n="heroTitle2">цифровые решения</span>
+                </h1>
 
-                    <p class="hero-description">
-                        Створюю програмне забезпечення, мобільні застосунки
-                        та інтерактивні проєкти. Люблю розробляти складні
-                        речі, перетворюючи ідеї на реальні продукти.
-                    </p>
+                <p class="hero-description" data-i18n="heroDescription">
+                    Разрабатываю приложения, инструменты и программные решения.
+                    Люблю разбираться в сложных задачах и превращать идеи в работающие продукты.
+                </p>
 
-                    <div class="hero-actions">
-                        <a href="#projects" class="button button-primary">
-                            Переглянути проєкти <span>↗</span>
-                        </a>
-
-                        <a href="mailto:tomato.nimbus@gmail.com"
-                           class="button button-secondary">
-                            Зв'язатися зі мною
-                        </a>
-                    </div>
+                <div class="hero-buttons">
+                    <a href="#projects" class="button" data-i18n="viewProjects">Мои проекты</a>
+                    <button class="button secondary" onclick="openContact()" data-i18n="writeMe">
+                        Написать мне
+                    </button>
                 </div>
             </div>
         </section>
+    </div>
 
-        <!-- About -->
-        <section id="about">
-            <div class="container">
-                <div class="section-heading">
-                    <span class="section-label">01 / Про мене</span>
-                    <h2 class="section-title">Розробка — це більше, ніж код.</h2>
-                </div>
+    <section id="about">
+        <div class="container">
+            <div class="section-heading">
+                <div class="section-label" data-i18n="aboutLabel">Информация</div>
+                <h2 data-i18n="aboutTitle">Обо мне</h2>
+            </div>
 
-                <div class="about-grid">
-                    <div class="about-text">
-                        <p>
-                            Я розробник, який працює з різними напрямами
-                            програмування: від вебтехнологій та серверної
-                            логіки до ігрової розробки й мобільних застосунків.
-                        </p>
+            <div class="about-card">
+                <p data-i18n="aboutDescription">
+                    Я разработчик, занимаюсь созданием программного обеспечения и приложений.
+                    Работаю с различными языками программирования и технологиями.
+                    Предпочитаю практический подход, понятную архитектуру и качественную реализацию.
+                </p>
 
-                        <p>
-                            У своїй роботі приділяю увагу архітектурі,
-                            продуктивності, якості коду та зручності
-                            використання готового продукту.
-                        </p>
-
-                        <p>
-                            Постійно експериментую з новими технологіями
-                            та розширюю власний набір інструментів.
-                        </p>
-                    </div>
-
-                    <div class="stack-grid">
-                        <div class="stack-item">
-                            <span class="stack-icon">JS</span> JavaScript
-                        </div>
-                        <div class="stack-item">
-                            <span class="stack-icon">R</span> React
-                        </div>
-                        <div class="stack-item">
-                            <span class="stack-icon">N</span> Node.js
-                        </div>
-                        <div class="stack-item">
-                            <span class="stack-icon">C#</span> C#
-                        </div>
-                        <div class="stack-item">
-                            <span class="stack-icon">C++</span> C++
-                        </div>
-                        <div class="stack-item">
-                            <span class="stack-icon">Py</span> Python
-                        </div>
-                        <div class="stack-item">
-                            <span class="stack-icon">U</span> Unity
-                        </div>
-                        <div class="stack-item">
-                            <span class="stack-icon">MC</span> NeoForge
-                        </div>
-                    </div>
+                <div class="skills">
+                    <span class="skill">JavaScript</span>
+                    <span class="skill">React</span>
+                    <span class="skill">Node.js</span>
+                    <span class="skill">C#</span>
+                    <span class="skill">C++</span>
+                    <span class="skill">Python</span>
+                    <span class="skill">HTML / CSS</span>
+                    <span class="skill">Minecraft Modding</span>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        <!-- Projects -->
-        <section id="projects">
-            <div class="container">
-                <div class="section-heading">
-                    <span class="section-label">02 / Портфоліо</span>
-                    <h2 class="section-title">Мої проєкти.</h2>
-                    <p class="section-description">
-                        Деякі з моїх розробок та експериментів.
-                        Список буде доповнюватися.
-                    </p>
-                </div>
+    <section id="projects">
+        <div class="container">
+            <div class="section-heading">
+                <div class="section-label" data-i18n="projectsLabel">Портфолио</div>
+                <h2 data-i18n="projectsTitle">Мои проекты</h2>
+                <p data-i18n="projectsDescription">
+                    Некоторые из моих разработок и программных решений.
+                </p>
+            </div>
 
-                <div class="projects-grid">
+            <div class="projects-track">
 
-                    <article class="project-card">
-                        <div class="project-top">
-                            <div class="project-icon">LD</div>
-                            <span class="project-type">Mobile application</span>
+                <!-- PROJECT: LIGHT DNIPRO -->
+                <article class="project-card">
+                    <div class="project-cover">
+                        <svg viewBox="0 0 450 310" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <linearGradient id="lightBg" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#171d3c"/>
+                                    <stop offset="100%" stop-color="#35245c"/>
+                                </linearGradient>
+                                <linearGradient id="lightGlow" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#b79aff"/>
+                                    <stop offset="100%" stop-color="#668dff"/>
+                                </linearGradient>
+                                <filter id="lightBlur">
+                                    <feGaussianBlur stdDeviation="22"/>
+                                </filter>
+                            </defs>
+
+                            <rect width="450" height="310" fill="url(#lightBg)"/>
+                            <circle cx="340" cy="65" r="95" fill="#8065ed" opacity=".28" filter="url(#lightBlur)"/>
+                            <circle cx="80" cy="260" r="100" fill="#466fff" opacity=".2" filter="url(#lightBlur)"/>
+
+                            <rect x="155" y="25" width="140" height="260" rx="25"
+                                  fill="#0b0d1b" stroke="#8e7bcb" stroke-opacity=".6" stroke-width="3"/>
+                            <rect x="165" y="43" width="120" height="224" rx="16" fill="#171b35"/>
+
+                            <text x="225" y="78" fill="#aaa0d8" font-size="10"
+                                  font-family="Arial" text-anchor="middle">LIGHT DNIPRO</text>
+
+                            <text x="225" y="113" fill="#ffffff" font-size="24"
+                                  font-weight="bold" font-family="Arial" text-anchor="middle">ГРАФІК</text>
+
+                            <rect x="181" y="130" width="88" height="42" rx="8" fill="#28355b"/>
+                            <circle cx="196" cy="151" r="6" fill="#77dba4"/>
+                            <text x="211" y="155" fill="#e8e8ff" font-size="10" font-family="Arial">Є світло</text>
+
+                            <rect x="181" y="180" width="88" height="42" rx="8" fill="#392c5d"/>
+                            <circle cx="196" cy="201" r="6" fill="#ffb86c"/>
+                            <text x="211" y="205" fill="#e8e8ff" font-size="10" font-family="Arial">Відключення</text>
+
+                            <rect x="190" y="240" width="70" height="4" rx="2" fill="#7770a5"/>
+
+                            <circle cx="95" cy="105" r="25" fill="url(#lightGlow)" opacity=".8"/>
+                            <path d="M95 90 L95 106 L107 114" stroke="white" stroke-width="4"
+                                  fill="none" stroke-linecap="round"/>
+
+                            <path d="M30 230 L75 185 L112 220" stroke="#8c83ce"
+                                  stroke-width="2" fill="none" opacity=".5"/>
+                            <path d="M340 240 L385 195 L420 225" stroke="#8c83ce"
+                                  stroke-width="2" fill="none" opacity=".5"/>
+                        </svg>
+                    </div>
+
+                    <div class="project-content">
+                        <div class="project-meta">
+                            <span class="project-type" data-i18n="mobileApp">Мобильное приложение</span>
+                            <span class="project-status" data-i18n="projectStatus">Разработка</span>
                         </div>
 
                         <h3>Light Dnipro</h3>
 
-                        <p>
-                            Мобільний застосунок для перегляду графіків
-                            планових відключень електроенергії у місті Дніпро.
+                        <p data-i18n="lightDescription">
+                            Приложение для просмотра графиков плановых отключений электроэнергии в Днепре.
                         </p>
 
                         <div class="tags">
-                            <span class="tag">Android</span>
                             <span class="tag">Mobile</span>
+                            <span class="tag">API</span>
                             <span class="tag">Dnipro</span>
                         </div>
+                    </div>
+                </article>
 
-                        <span class="project-link disabled">
-                            Посилання буде додано
-                        </span>
-                    </article>
-
-                    <article class="project-card">
-                        <div class="project-top">
-                            <div class="project-icon">DEV</div>
-                            <span class="project-type">Development</span>
-                        </div>
-
-                        <h3>Інші розробки</h3>
-
-                        <p>
-                            Експериментальні застосунки, інструменти,
-                            програмні системи та проєкти, над якими
-                            ведеться розробка.
-                        </p>
-
-                        <div class="tags">
-                            <span class="tag">C#</span>
-                            <span class="tag">JavaScript</span>
-                            <span class="tag">Python</span>
-                        </div>
-
-                        <span class="project-link disabled">
-                            Незабаром
-                        </span>
-                    </article>
-
-                </div>
             </div>
-        </section>
 
-        <!-- Contact -->
-        <section id="contact">
-            <div class="container">
-                <div class="contact-box">
-                    <span class="section-label">03 / Контакти</span>
+            <p class="projects-hint" data-i18n="projectsHint">
+                Прокручивайте список по горизонтали, чтобы просмотреть все проекты.
+            </p>
+        </div>
+    </section>
 
-                    <h2>Є цікава ідея?</h2>
-
-                    <p>
-                        Відкритий до обговорення проєктів,
-                        співпраці та нових можливостей.
+    <section id="contact">
+        <div class="container">
+            <div class="contact-card">
+                <div>
+                    <h2 data-i18n="contactTitle">Есть идея или предложение?</h2>
+                    <p data-i18n="contactDescription">
+                        Открыт к обсуждению проектов и интересных предложений.
                     </p>
-
-                    <a href="mailto:tomato.nimbus@gmail.com"
-                       class="button button-primary">
-                        Написати мені ↗
-                    </a>
                 </div>
-            </div>
-        </section>
-    </main>
 
-    <footer>
-        <div class="container footer-content">
-            <span class="copyright">
-                © <span id="year"></span> TheDolten. Усі права захищені.
-            </span>
-
-            <div class="footer-links">
-                <a href="privacy.html">Політика конфіденційності</a>
-                <a href="app-ads.txt">app-ads.txt</a>
+                <button class="button" onclick="openContact()" data-i18n="contactButton">
+                    Связаться
+                </button>
             </div>
         </div>
-    </footer>
+    </section>
+</main>
 
-    <script>
-        document.getElementById("year").textContent =
-            new Date().getFullYear();
-    </script>
+<footer>
+    <div class="container footer-inner">
+        <div class="footer-copy">
+            © <span id="year"></span> TheDolten. <span data-i18n="rights">Все права защищены.</span>
+        </div>
+
+        <div class="footer-links">
+            <a href="privacy.html" data-i18n="privacy">Политика конфиденциальности</a>
+            <a href="mailto:vadim.angel68@gmail.com">Email</a>
+        </div>
+    </div>
+</footer>
+
+<!-- CONTACT MODAL -->
+
+<div class="modal" id="contactModal" onclick="handleModalBackground(event)">
+    <div class="modal-content">
+        <button class="modal-close" onclick="closeContact()" aria-label="Close">×</button>
+
+        <h2 data-i18n="modalTitle">Связаться со мной</h2>
+        <p class="modal-description" data-i18n="modalDescription">
+            Заполните форму, чтобы отправить сообщение.
+        </p>
+
+        <form id="contactForm">
+            <div class="form-group">
+                <label for="projectSelect" data-i18n="projectLabel">Проект</label>
+                <select class="form-control" id="projectSelect" required>
+                    <option value="light-dnipro" data-i18n="optionLight">Light Dnipro</option>
+                    <option value="cooperation" data-i18n="optionCooperation">Сотрудничество</option>
+                    <option value="other" data-i18n="optionOtherTopic">Другое</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="nameInput" data-i18n="nameLabel">Ваше имя</label>
+                <input
+                    class="form-control"
+                    id="nameInput"
+                    type="text"
+                    maxlength="100"
+                    required
+                    placeholder="Имя"
+                    data-i18n-placeholder="namePlaceholder"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="emailInput" data-i18n="emailLabel">Ваш Email</label>
+                <input
+                    class="form-control"
+                    id="emailInput"
+                    type="email"
+                    maxlength="150"
+                    required
+                    placeholder="example@email.com"
+                    data-i18n-placeholder="emailPlaceholder"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="messageInput" data-i18n="messageLabel">Сообщение</label>
+                <textarea
+                    class="form-control"
+                    id="messageInput"
+                    maxlength="3000"
+                    required
+                    placeholder="Расскажите подробнее..."
+                    data-i18n-placeholder="messagePlaceholder"
+                ></textarea>
+            </div>
+
+            <button type="submit" class="button modal-submit" data-i18n="sendButton">
+                Подготовить письмо
+            </button>
+
+            <p class="form-note" data-i18n="formNote">
+                Откроется ваше почтовое приложение с подготовленным письмом.
+            </p>
+        </form>
+    </div>
+</div>
+
+<script>
+    /*
+     * EMAIL SETTINGS
+     *
+     * Для каждого проекта можно указать собственный адрес.
+     */
+
+    const EMAIL_ROUTES = {
+        "light-dnipro": "tomato.nimbus@gmail.com",
+
+        // Добавляй сюда адреса других проектов:
+        // "project-id": "project@email.com"
+    };
+
+    // Общая почта для обращений без отдельного адреса проекта.
+    const DEFAULT_EMAIL = "vadim.angel68@gmail.com";
+
+
+    /* TRANSLATIONS */
+
+    const translations = {
+        ru: {
+            navAbout: "Обо мне",
+            navProjects: "Проекты",
+            navContact: "Контакты",
+            contactButton: "Связаться",
+
+            heroLabel: "Разработчик программного обеспечения",
+            heroTitle1: "Создаю",
+            heroTitle2: "цифровые решения",
+            heroDescription: "Разрабатываю приложения, инструменты и программные решения. Люблю разбираться в сложных задачах и превращать идеи в работающие продукты.",
+            viewProjects: "Мои проекты",
+            writeMe: "Написать мне",
+
+            aboutLabel: "Информация",
+            aboutTitle: "Обо мне",
+            aboutDescription: "Я разработчик, занимаюсь созданием программного обеспечения и приложений. Работаю с различными языками программирования и технологиями. Предпочитаю практический подход, понятную архитектуру и качественную реализацию.",
+
+            projectsLabel: "Портфолио",
+            projectsTitle: "Мои проекты",
+            projectsDescription: "Некоторые из моих разработок и программных решений.",
+            mobileApp: "Мобильное приложение",
+            projectStatus: "Разработка",
+            lightDescription: "Приложение для просмотра графиков плановых отключений электроэнергии в Днепре.",
+            projectsHint: "Прокручивайте список по горизонтали, чтобы просмотреть все проекты.",
+
+            contactTitle: "Есть идея или предложение?",
+            contactDescription: "Открыт к обсуждению проектов и интересных предложений.",
+
+            rights: "Все права защищены.",
+            privacy: "Политика конфиденциальности",
+
+            modalTitle: "Связаться со мной",
+            modalDescription: "Заполните форму, чтобы отправить сообщение.",
+            projectLabel: "Проект",
+            optionLight: "Light Dnipro",
+            optionOther: "Другая разработка",
+            optionCooperation: "Сотрудничество",
+            optionOtherTopic: "Другое",
+            nameLabel: "Ваше имя",
+            namePlaceholder: "Имя",
+            emailLabel: "Ваш Email",
+            emailPlaceholder: "example@email.com",
+            messageLabel: "Сообщение",
+            messagePlaceholder: "Расскажите подробнее...",
+            sendButton: "Подготовить письмо",
+            formNote: "Откроется ваше почтовое приложение с подготовленным письмом."
+        },
+
+        en: {
+            navAbout: "About",
+            navProjects: "Projects",
+            navContact: "Contact",
+            contactButton: "Contact me",
+
+            heroLabel: "Software Developer",
+            heroTitle1: "Building",
+            heroTitle2: "digital solutions",
+            heroDescription: "I develop applications, tools and software solutions. I enjoy solving complex problems and turning ideas into working products.",
+            viewProjects: "My projects",
+            writeMe: "Send a message",
+
+            aboutLabel: "Information",
+            aboutTitle: "About me",
+            aboutDescription: "I am a developer focused on creating software and applications. I work with various programming languages and technologies. I value practical solutions, clear architecture and quality implementation.",
+
+            projectsLabel: "Portfolio",
+            projectsTitle: "My projects",
+            projectsDescription: "Some of my software projects and solutions.",
+            mobileApp: "Mobile application",
+            projectStatus: "Development",
+            lightDescription: "An application for viewing scheduled power outage schedules in Dnipro.",
+            projectsHint: "Scroll horizontally to browse all projects.",
+
+            contactTitle: "Have an idea or proposal?",
+            contactDescription: "Open to discussing projects and interesting opportunities.",
+
+            rights: "All rights reserved.",
+            privacy: "Privacy policy",
+
+            modalTitle: "Contact me",
+            modalDescription: "Fill out the form to prepare your message.",
+            projectLabel: "Project",
+            optionLight: "Light Dnipro",
+            optionOther: "Other development",
+            optionCooperation: "Cooperation",
+            optionOtherTopic: "Other",
+            nameLabel: "Your name",
+            namePlaceholder: "Name",
+            emailLabel: "Your Email",
+            emailPlaceholder: "example@email.com",
+            messageLabel: "Message",
+            messagePlaceholder: "Tell me more...",
+            sendButton: "Prepare email",
+            formNote: "Your email application will open with a prepared message."
+        },
+
+        ua: {
+            navAbout: "Про мене",
+            navProjects: "Проєкти",
+            navContact: "Контакти",
+            contactButton: "Зв'язатися",
+
+            heroLabel: "Розробник програмного забезпечення",
+            heroTitle1: "Створюю",
+            heroTitle2: "цифрові рішення",
+            heroDescription: "Розробляю застосунки, інструменти та програмні рішення. Люблю розбиратися зі складними завданнями та перетворювати ідеї на готові продукти.",
+            viewProjects: "Мої проєкти",
+            writeMe: "Написати мені",
+
+            aboutLabel: "Інформація",
+            aboutTitle: "Про мене",
+            aboutDescription: "Я розробник, займаюся створенням програмного забезпечення та застосунків. Працюю з різними мовами програмування та технологіями. Віддаю перевагу практичному підходу, зрозумілій архітектурі та якісній реалізації.",
+
+            projectsLabel: "Портфоліо",
+            projectsTitle: "Мої проєкти",
+            projectsDescription: "Деякі з моїх розробок та програмних рішень.",
+            mobileApp: "Мобільний застосунок",
+            projectStatus: "Розробка",
+            lightDescription: "Застосунок для перегляду графіків планових відключень електроенергії у Дніпрі.",
+            projectsHint: "Гортайте список горизонтально, щоб переглянути всі проєкти.",
+
+            contactTitle: "Є ідея або пропозиція?",
+            contactDescription: "Відкритий до обговорення проєктів та цікавих пропозицій.",
+
+            rights: "Усі права захищені.",
+            privacy: "Політика конфіденційності",
+
+            modalTitle: "Зв'язатися зі мною",
+            modalDescription: "Заповніть форму, щоб підготувати повідомлення.",
+            projectLabel: "Проєкт",
+            optionLight: "Light Dnipro",
+            optionOther: "Інша розробка",
+            optionCooperation: "Співпраця",
+            optionOtherTopic: "Інше",
+            nameLabel: "Ваше ім'я",
+            namePlaceholder: "Ім'я",
+            emailLabel: "Ваш Email",
+            emailPlaceholder: "example@email.com",
+            messageLabel: "Повідомлення",
+            messagePlaceholder: "Розкажіть детальніше...",
+            sendButton: "Підготувати лист",
+            formNote: "Відкриється ваша поштова програма з підготовленим листом."
+        }
+    };
+
+
+    /* LANGUAGE */
+
+    function setLanguage(language) {
+        if (!translations[language]) return;
+
+        document.documentElement.lang = language;
+
+        document.querySelectorAll("[data-i18n]").forEach(element => {
+            const key = element.dataset.i18n;
+            const value = translations[language][key];
+
+            if (value !== undefined) {
+                element.textContent = value;
+            }
+        });
+
+        document.querySelectorAll("[data-i18n-placeholder]").forEach(element => {
+            const key = element.dataset.i18nPlaceholder;
+            const value = translations[language][key];
+
+            if (value !== undefined) {
+                element.placeholder = value;
+            }
+        });
+
+        document.querySelectorAll(".lang-btn").forEach(button => {
+            button.classList.toggle(
+                "active",
+                button.dataset.lang === language
+            );
+        });
+
+        localStorage.setItem("thedolten-language", language);
+    }
+
+    document.querySelectorAll(".lang-btn").forEach(button => {
+        button.addEventListener("click", () => {
+            setLanguage(button.dataset.lang);
+        });
+    });
+
+
+    /* CONTACT MODAL */
+
+    function openContact() {
+        document.getElementById("contactModal").classList.add("open");
+        document.body.style.overflow = "hidden";
+    }
+
+    function closeContact() {
+        document.getElementById("contactModal").classList.remove("open");
+        document.body.style.overflow = "";
+    }
+
+    function handleModalBackground(event) {
+        if (event.target.id === "contactModal") {
+            closeContact();
+        }
+    }
+
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape") {
+            closeContact();
+        }
+    });
+
+
+    /* EMAIL ROUTING */
+
+    document.getElementById("contactForm").addEventListener("submit", event => {
+        event.preventDefault();
+
+        const projectId = document.getElementById("projectSelect").value;
+        const projectName = document.getElementById("projectSelect")
+            .selectedOptions[0].textContent;
+
+        const name = document.getElementById("nameInput").value.trim();
+        const email = document.getElementById("emailInput").value.trim();
+        const message = document.getElementById("messageInput").value.trim();
+
+        if (!name || !email || !message) return;
+
+        // Выбираем почту в зависимости от проекта.
+        const recipient = EMAIL_ROUTES[projectId] || DEFAULT_EMAIL;
+
+        const subject = `TheDolten — ${projectName}`;
+
+        const body = [
+            `Project: ${projectName}`,
+            `Name: ${name}`,
+            `Email: ${email}`,
+            "",
+            "Message:",
+            message
+        ].join("\n");
+
+        const mailto =
+            `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+        window.location.href = mailto;
+
+        closeContact();
+    });
+
+
+    /* INITIALIZATION */
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const savedLanguage = localStorage.getItem("thedolten-language");
+    setLanguage(savedLanguage || "ru");
+</script>
+
 </body>
 </html>
